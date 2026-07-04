@@ -1,56 +1,59 @@
-# Welcome to your Expo app 👋
+# Restorant-Order Mobile (BrutalTouch UI)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is the frontend mobile application layer for the **Restorant-Order** microservices platform, built using **React Native** and **Expo**. It implements a custom **Playful Neo-Brutalist** design system called **BrutalTouch UI**, designed to provide a highly responsive, modern, and engaging user experience for restaurant staff.
 
-## Get started
+## 🚀 Tech Stack
 
-1. Install dependencies
+- **Framework:** React Native + Expo (`v54.0.35`) & Expo Router (`v6`)
+- **State Management:** Zustand (`v5`)
+- **Networking:** Axios (`v1.16.1`)
+- **Icons:** Lucide React Native (`v1.16.0`)
+- **Typography:** Space Grotesk, Plus Jakarta Sans, JetBrains Mono
 
-   ```bash
-   npm install
-   ```
+## 🎨 BrutalTouch UI
 
-2. Start the app
+The app features a **Playful Neo-Brutalist** design system, defined by:
+- **Raw Geometry:** High-contrast borders, solid un-blurred drop shadows, and deliberate asymmetry.
+- **Bold Typography:** Mixed utilitarian fonts (Space Grotesk for headings, JetBrains Mono for data/stats).
+- **Vibrant Colors:** An energetic palette (Ink Black, Canvas Light, Accent Orange/Pink/Blue/Yellow/Green).
+- **Interactive Micro-animations:** Components actively respond to user interaction (e.g., buttons depress visually into their shadows).
 
-   ```bash
-   npx expo start
-   ```
+*(See `DESIGN.md` in the root workspace for the complete design specification.)*
 
-In the output, you'll find options to open the app in a
+## 👥 Role-Based Architecture
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The application provides dedicated interfaces for three main roles:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. **Waiters (`/waiter`)**
+   - Dashboard with active table list.
+   - Flow for creating new orders and adding items to the cart.
+   - Real-time order breakdown and invoice overview.
+   
+2. **Cooks (`/cook`)**
+   - Kitchen board for tracking active orders.
+   - Quick toggles to update preparation status.
+   - Preparation performance statistics.
 
-## Get a fresh project
+3. **Managers (`/manager`)**
+   - Category and menu item management.
+   - Sales statistics panel tracking revenue metrics and popular items.
 
-When you're ready, run:
+## 🛠️ Get Started
+
+### 1. Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Configure API Endpoint
 
-### Other setup steps
+The app communicates with the backend microservices via the API Gateway. Ensure your `useApi.ts` hook points to the correct local IP address of your Gateway (e.g., `http://192.168.1.24:8000/api`) if running on a physical device.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### 3. Start the app
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+In the output, you can choose to open the app on an Android emulator, an iOS simulator, or via Expo Go on your physical device.
